@@ -90,11 +90,12 @@ function scoreCards(showChooser = false) {
 }
 
 function board() {
-  const remaining = 25 - game.played.length;
+  const total = cardTotal();
+  const remaining = total - game.played.length;
   const toolbar = button('Отменить', 'undo', { disabled: !history.length })
     + button('Редактировать счёт', 'score-menu')
     + button('Финал ' + icon('arrow'), 'final', { style: 'btn-primary' });
-  return title('Раунд 1', 'Игровое табло', `<span class="count" aria-label="Осталось вопросов">${remaining} / 25 осталось</span>${toolbar}`)
+  return title('Раунд 1', 'Игровое табло', `<span class="count" aria-label="Осталось вопросов">${remaining} / ${total} осталось</span>${toolbar}`)
     + `<div class="board" aria-label="Вопросы первого раунда">${activeBank().round1.map((topic, row) => `
       <div class="board-label" style="--i:${row}">${esc(topic.title)}</div>${topic.questions.map((question, index) => {
         const id = `${topic.id}:${index}`;

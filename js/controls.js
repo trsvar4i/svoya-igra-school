@@ -86,7 +86,7 @@ const actions = {
   resume,
   lobby: () => go('lobby'),
   board: () => go('board'),
-  final: () => game.played.length === 25 ? enterFinal() : openOverlay('final'),
+  final: () => game.played.length === cardTotal() ? enterFinal() : openOverlay('final'),
   'confirm-final': enterFinal,
   topic: (_, __, id) => toggleTopic(id),
   'begin-final': beginFinal,

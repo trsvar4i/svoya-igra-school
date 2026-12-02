@@ -122,7 +122,7 @@ function overlayContent() {
         <div class="lobby-actions">${button('Отмена', 'close-overlay')}${button('Загрузить игру', 'confirm-restore', { style: 'btn-primary' })}</div>`;
     case 'final':
       return dialogHeading('Раунд 2', 'Перейти к выбору тем?')
-        + `<p class="muted">На табло осталось вопросов: ${25 - game.played.length}. До выбора финальных тем можно вернуться к первому раунду.</p>
+        + `<p class="muted">На табло осталось вопросов: ${cardTotal() - game.played.length}. До выбора финальных тем можно вернуться к первому раунду.</p>
         <div class="lobby-actions">${button('К табло', 'close-overlay')}${button('Выбрать темы', 'confirm-final', { style: 'btn-primary' })}</div>`;
     case 'score-menu':
       return dialogHeading('Судейство', 'Редактировать счёт')

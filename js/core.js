@@ -39,6 +39,11 @@ function topicTotal(state = game) {
   return state.topicCount ?? 3;
 }
 
+// Всего карточек на табло первого раунда.
+function cardTotal() {
+  return activeBank().round1.reduce((total, topic) => total + topic.questions.length, 0);
+}
+
 // Потолок ставки в финале: лучший счёт на старте финала. Ставка не больше своего счёта и не больше потолка.
 function stakeCeiling() {
   return Math.max(1, ...game.teams.map(team => team.score));

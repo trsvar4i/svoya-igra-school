@@ -85,7 +85,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--lime); cur
 .rule { display: flex; align-items: start; gap: 15px; }
 .rule svg { color: var(--cyan); font-size: 1.28rem; }
 .rule h2 { margin-bottom: 4px; font-size: 1.12rem; }
-.board { display: grid; gap: clamp(5px, .75vw, 12px); grid-template-columns: minmax(102px, 1.32fr) repeat(5, minmax(0, 1fr)); }
+.board { display: grid; gap: clamp(5px, .75vw, 12px); grid-template-columns: minmax(102px, 1.32fr) repeat(4, minmax(0, 1fr)); }
 .board-label, .board-cell { display: flex; justify-content: center; align-items: center; border: 1px solid var(--stroke); border-radius: 9px; min-height: clamp(48px, 10vh, 130px); background: var(--panel); }
 .board-label { justify-content: start; color: var(--cyan); font-weight: 800; padding: 8px clamp(8px, 1.25vw, 18px); font-size: clamp(.75rem, 1.65vw, 1.65rem); overflow-wrap: anywhere; }
 .board-cell { color: var(--lime); font: 750 clamp(.88rem, 3.2vw, 3.35rem)/1 var(--display); font-variant-numeric: tabular-nums; padding: 4px; }
@@ -232,3 +232,18 @@ td small { display: block; color: var(--muted); }
 
 .limit-hit { color: var(--red) !important; font-weight: 800; animation: shake .45s ease-in-out; }
 .setting input[type=number][data-field=teamCount] { width: 76px; }
+
+/* Единый вид всех полей выбора в настройках: как у таймера */
+.setting input[type=number], .setting input[type=text], .setting select {
+  box-sizing: border-box; height: 54px; padding: 0 14px; font-size: 1.15rem; font-weight: 700; line-height: 1;
+  border-radius: 10px; text-align: left;
+}
+.setting input[type=number] { width: 96px; }
+.setting input[type=number][data-field=teamCount] { width: 96px; }
+.setting input[type=text] { width: 96px; }
+html body .setting select {
+  -webkit-appearance: none; appearance: none; cursor: pointer; min-width: 96px; max-width: 190px; width: auto; padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18' fill='none' stroke='%23c9ccd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7l4-4 4 4M2 11l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 18px;
+}
+.setting select:disabled { opacity: .5; cursor: not-allowed; }

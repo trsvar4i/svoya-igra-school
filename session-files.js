@@ -32,9 +32,10 @@ function readQuestionBank(file) {
   const validText = (value, limit) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit;
   requireFile(validText(file.name, 80), 'Укажите название набора длиной до 80 символов.');
 
-  function readRound(entries, topicCount, questionCount, firstRound) {
+  function readRound(entries, minTopics, maxTopics, questionCount, firstRound) {
     const label = firstRound ? 'Первый раунд' : 'Финал';
-    requireFile(Array.isArray(entries) && entries.length === topicCount, label + ' должен содержать тем: ' + topicCount + '.');
+    requireFile(Array.isArray(entries) && entries.length >= minTopics && entries.length <= maxTopics,
+      label + ' должен содержать тем: ' + (minTopics === maxTopics ? minTopics : 'от ' + minTopics + ' до ' + maxTopics) + '.');
     const ids = new Set();
     return entries.map((topic, index) => {
       const position = label + ', тема ' + (index + 1);
@@ -60,8 +61,8 @@ function readQuestionBank(file) {
     });
   }
 
-  const round1 = readRound(file.round1, 5, 5, true);
-  const round2 = readRound(file.round2, 10, 3, false);
+  const round1 = readRound(file.round1, 5, 6, 4, true);
+  const round2 = readRound(file.round2, 10, 10, 3, false);
   const catCount = round1.reduce((total, topic) => total + topic.questions.filter(item => item.isCatInBag).length, 0);
   requireFile(catCount === 3, 'В первом раунде нужно отметить ровно три вопроса «Кот в мешке».');
   return { format: file.format, version: file.version, name: file.name.trim(), round1, round2 };

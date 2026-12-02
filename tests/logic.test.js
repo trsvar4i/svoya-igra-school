@@ -26,9 +26,9 @@ const backup = (game, bank = demoBank) => ({ format: 'svoya-igra-backup', versio
 
 test('демо-набор проходит собственную проверку', () => {
   const bank = readQuestionBank(clone(demoBank));
-  assert.equal(bank.round1.length, 5);
+  assert.equal(bank.round1.length, 6);
   assert.equal(bank.round2.length, 10);
-  assert.deepEqual(bank.round1[0].questions.map(q => q.points), [200, 400, 600, 800, 1000]);
+  assert.deepEqual(bank.round1[0].questions.map(q => q.points), [300, 500, 700, 1000]);
 });
 
 test('локальный турнирный набор (если есть) валиден', t => {
@@ -41,7 +41,7 @@ test('набор отклоняется при неверной структур
   const broken = mutate => { const bank = clone(demoBank); mutate(bank); return bank; };
   assert.throws(() => readQuestionBank(null));
   assert.throws(() => readQuestionBank(broken(b => { b.version = 2; })));
-  assert.throws(() => readQuestionBank(broken(b => { b.round1.pop(); })), /тем/);
+  assert.throws(() => readQuestionBank(broken(b => { b.round1.splice(4); })), /тем/);
   assert.throws(() => readQuestionBank(broken(b => { b.round1[0].questions.pop(); })), /вопросов/);
   assert.throws(() => readQuestionBank(broken(b => { b.round1[1].id = b.round1[0].id; })), /id/);
   assert.throws(() => readQuestionBank(broken(b => { b.round1[0].questions[0].answer = ' '; })));
@@ -150,7 +150,8 @@ test('каждый набор: уникальные вопросы внутри 
   for (const grade of gradeNumbers) {
     const bank = gradeBanks[grade];
     const all = [...bank.round1, ...bank.round2].flatMap(topic => topic.questions);
-    assert.equal(all.length, 55, 'класс ' + grade);
+    assert.equal(all.length, bank.round1.length * 4 + 30, 'класс ' + grade);
+    assert.ok(bank.round1.every(topic => topic.questions.map(q => q.points).join() === '300,500,700,1000'), 'номиналы в классе ' + grade);
     const texts = all.map(item => item.question);
     assert.equal(new Set(texts).size, texts.length, 'повторяющийся вопрос в классе ' + grade);
     for (const item of all) assert.ok(!/[­​]/.test(item.question + item.answer + item.note), 'служебный символ в классе ' + grade);

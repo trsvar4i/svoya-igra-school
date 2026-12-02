@@ -213,10 +213,10 @@ function closeQuestion() {
       }
     }
     game.active = null;
-    if (active.round === 1 && game.played.length === 25 && finalDecided()) finishEarly();
+    if (active.round === 1 && game.played.length === cardTotal() && finalDecided()) finishEarly();
   });
   showVictory();
-  if (active.round === 1 && game.played.length === 25 && view === 'board') {
+  if (active.round === 1 && game.played.length === cardTotal() && view === 'board') {
     sound('correct');
     openOverlay('final-intro');
     fx.aimModal();
