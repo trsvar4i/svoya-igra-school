@@ -113,6 +113,8 @@ function makeBank(name, roundOne, roundTwo) {
 const demoBank = makeBank('Демонстрационный набор · 9 класс', roundOne, roundTwo);
 
 // Наборы по классам. Класс 9 встроен, остальные лежат в banks/grade-N.js и подгружаются при выборе.
+// Версия файлов: меняйте вместе с версией в index.html, чтобы браузеры не держали старый кеш.
+const assetVersion = '20261202';
 const gradeNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const gradeFiles = Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 10, 11].map(grade => [grade, `banks/grade-${grade}.js`]));
 const gradeBanks = { 9: demoBank };
@@ -131,7 +133,7 @@ function loadGradeBank(grade) {
   if (!gradeFiles[grade]) return Promise.resolve(null);
   return new Promise(resolve => {
     const script = document.createElement('script');
-    script.src = gradeFiles[grade];
+    script.src = `${gradeFiles[grade]}?v=${assetVersion}`;
     script.onload = () => resolve(gradeBanks[grade] || null);
     script.onerror = () => resolve(null);
     document.head.append(script);
